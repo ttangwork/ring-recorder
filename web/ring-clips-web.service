@@ -1,0 +1,17 @@
+[Unit]
+Description=Ring clips web page
+
+[Service]
+WorkingDirectory=/home/tt/ring-recorder/web
+Environment=PORT=8090
+# --permission: may only read this folder and the clips. No writing, and no access to the Ring token.
+ExecStart=/home/tt/ring-recorder/node/bin/node --max-old-space-size=64 --permission --allow-fs-read=/home/tt/ring-recorder/web/* --allow-fs-read=/home/tt/ring-recorder/clips --allow-fs-read=/home/tt/ring-recorder/clips/* server.js
+Restart=on-failure
+RestartSec=30
+RestartPreventExitStatus=2
+Nice=15
+MemoryMax=100M
+UMask=0077
+
+[Install]
+WantedBy=default.target

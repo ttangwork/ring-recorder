@@ -46,6 +46,39 @@ Invoke-Item "$HOME\Downloads\16-17-15.mp4"
 ssh tt@192.168.0.65 'du -sh ~/ring-recorder/clips; df -h /'
 ```
 
+## Watch clips in a browser
+
+Open `http://192.168.0.65:8090` on any phone or computer on your home network. You stay signed in for 30 days.
+
+The connection isn't encrypted, so use a password you don't use anywhere else, and don't forward port 8090 on your router.
+
+**Install or update the page.** Run these from the `ring-recorder` folder on your PC. The second command asks you to choose a password; skip it when updating.
+
+```powershell
+scp -r web tt@192.168.0.65:ring-recorder/
+ssh -t tt@192.168.0.65 'cd ~/ring-recorder/web && ../node/bin/node set-password.js'
+ssh tt@192.168.0.65 'cp ~/ring-recorder/web/ring-clips-web.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable ring-clips-web && systemctl --user restart ring-clips-web'
+```
+
+**Change the password.** This also signs out every device.
+
+```powershell
+ssh -t tt@192.168.0.65 'cd ~/ring-recorder/web && ../node/bin/node set-password.js'
+ssh tt@192.168.0.65 'systemctl --user restart ring-clips-web'
+```
+
+**If the page doesn't load, check its log**
+
+```powershell
+ssh tt@192.168.0.65 'journalctl --user -u ring-clips-web -n 30 --no-pager'
+```
+
+**Turn the page off** (recording carries on)
+
+```powershell
+ssh tt@192.168.0.65 'systemctl --user disable --now ring-clips-web'
+```
+
 ## Change settings
 
 1. Open the settings file. Save with Ctrl+O then Enter, and exit with Ctrl+X.
@@ -171,10 +204,10 @@ If the new version causes trouble, go back to the original by running the update
 ssh tt@192.168.0.65 'systemctl --user disable --now ring-recorder'
 ```
 
-**Remove completely.** This permanently deletes **all clips on the Pi**, so copy any you want first. Turn the recorder off with the command above, then run:
+**Remove completely.** This permanently deletes **all clips on the Pi**, so copy any you want first. Turn off the recorder with the command above, and the web page if you installed it, then run:
 
 ```powershell
-ssh tt@192.168.0.65 'rm -r ~/ring-recorder ~/.config/systemd/user/ring-recorder.service'
+ssh tt@192.168.0.65 'rm -r ~/ring-recorder; rm -f ~/.config/systemd/user/ring-recorder.service ~/.config/systemd/user/ring-clips-web.service'
 ```
 
 Then open Control Center > Authorized Devices in the Ring app and remove `pi-ring-recorder`.

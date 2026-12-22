@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Front camera clips</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<main class="login">
+  <h1>Front camera clips</h1>
+  <form method="post" action="/login">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+    <p class="error" id="wrong">Wrong password. Try again.</p>
+    <p class="error" id="busy">Another sign-in was in progress. Try again.</p>
+    <button>Sign in</button>
+  </form>
+</main>
+</html>

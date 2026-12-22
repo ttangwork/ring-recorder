@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front camera clips</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<header>
+  <h1>Front camera clips</h1>
+  <form method="post" action="/logout"><button class="quiet">Sign out</button></form>
+</header>
+<main>
+  <section id="player" hidden>
+    <video id="video" controls playsinline preload="metadata"></video>
+    <div class="bar">
+      <strong id="now"></strong>
+      <span class="actions">
+        <button id="older">Older</button>
+        <button id="newer">Newer</button>
+        <a id="download" class="button">Download</a>
+      </span>
+    </div>
+  </section>
+  <p id="status" role="status">Loading clips...</p>
+  <div id="days"></div>
+</main>
+<script src="/app.js" type="module"></script>
+</html>

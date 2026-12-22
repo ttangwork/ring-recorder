@@ -7,3 +7,6 @@ clips/
 
 node_modules/
 /node/
+
+# Password for the clips page
+web/password-hash*

@@ -44,6 +44,16 @@ Settings: 30-second clips, 60-second cooldown, keep 14 days, 5 GB total cap, ski
 
 `ring-client-api` is pinned to 15.0.1 and uses the system's `/usr/bin/ffmpeg`.
 
+## Clips web page (`web/`)
+
+Installed on the Pi and running since 2026-12-22, enabled at boot. A read-only page on port 8090 for listing, playing and downloading clips. It goes in `/home/tt/ring-recorder/web` and runs as its own user service, `ring-clips-web`. Install steps are in the guide.
+
+- No dependencies. Clips are sent as stored: don't add transcoding or bulk thumbnails, the Pi 2 is too slow.
+- It runs under Node's `--permission`, limited to reading `web/` and `clips/`, so it can't write or read `refresh-token`. Keep those flags.
+- `web/password-hash` is created on the Pi by `set-password.js` (run by the user) and is git-ignored. Changing it invalidates all sessions.
+- `MemoryMax` in the unit has no effect on this Pi (systemd reports no memory accounting). Measured use was about 50 MB. `--max-old-space-size=64` limits the JavaScript heap either way.
+- Tests: `node --test server.test.js` in `web/`.
+
 ## Things to know when changing it
 
 - Never print, copy or commit `refresh-token`, and never commit clips. The user does the Ring login themselves.
