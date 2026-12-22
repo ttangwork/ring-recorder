@@ -1,0 +1,9 @@
+# Secret: gives access to the Ring account
+refresh-token*
+
+# Recordings
+clips/
+*.mp4
+
+node_modules/
+/node/

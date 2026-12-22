@@ -1,0 +1,13 @@
+[Unit]
+Description=Ring motion recorder
+
+[Service]
+WorkingDirectory=/home/tt/ring-recorder/app
+ExecStart=/home/tt/ring-recorder/node/bin/node --max-old-space-size=256 recorder.js
+Restart=always
+RestartSec=60
+Nice=10
+UMask=0077
+
+[Install]
+WantedBy=default.target

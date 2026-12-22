@@ -1,0 +1,8 @@
+{
+  "cameraMac": "00:B4:63:8B:FB:FF",
+  "clipSeconds": 30,
+  "cooldownSeconds": 60,
+  "keepDays": 14,
+  "maxTotalGB": 5,
+  "minFreeGB": 3
+}
