@@ -1,5 +1,7 @@
 # Ring recorder guide
 
+> **Decommissioned 2026-12-23.** The recorder, web page and all clips were removed from the Pi, so the commands below no longer work unless it's installed again.
+
 The Raspberry Pi at `192.168.0.65` (user `tt`) records a 30-second clip each time the "Front" Ring camera reports motion.
 
 Run every command here in **PowerShell on your PC**. Copy the quotes exactly as shown.

@@ -1,5 +1,11 @@
 # Ring recorder
 
+> **Decommissioned 2026-12-23.** Both services and `/home/tt/ring-recorder` (including all clips, the login token and the private Node) were removed from the Pi. The code remains only in this repo. Everything below describes the setup as it was.
+>
+> **Why:** clips missed the motion. Over 31 clips, video started 4.4-6.7 seconds (average 5.2) after Ring's alert arrived, plus the unmeasured alert delay, so the subject had usually left the frame.
+>
+> User lingering (`Linger=yes`) was left on, because Raspberry Pi Connect also runs as a user service.
+
 Records motion clips from the user's Ring Stick Up Cam to their own Raspberry Pi, so they don't need a Ring subscription for video recording. Set up and confirmed working on 2026-12-22.
 
 `ring-recorder-guide.md` is the user's command reference (operations, settings, troubleshooting, removal). Keep it in step with any change to the recorder.
